@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "nodes": [
+    {
+      "id": "a",
+      "path": "a.py",
+      "lines_of_code": 1,
+      "function_count": 0,
+      "cyclomatic_complexity": 1,
+      "fan_in": 2,
+      "fan_out": 1,
+      "functions": [],
+      "external_imports": []
+    },
+    {
+      "id": "b",
+      "path": "b.py",
+      "lines_of_code": 1,
+      "function_count": 0,
+      "cyclomatic_complexity": 1,
+      "fan_in": 1,
+      "fan_out": 1,
+      "functions": [],
+      "external_imports": []
+    },
+    {
+      "id": "c",
+      "path": "c.py",
+      "lines_of_code": 1,
+      "function_count": 0,
+      "cyclomatic_complexity": 1,
+      "fan_in": 1,
+      "fan_out": 1,
+      "functions": [],
+      "external_imports": []
+    },
+    {
+      "id": "d",
+      "path": "d.py",
+      "lines_of_code": 1,
+      "function_count": 0,
+      "cyclomatic_complexity": 1,
+      "fan_in": 0,
+      "fan_out": 1,
+      "functions": [],
+      "external_imports": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "a",
+      "target": "b",
+      "import_type": "absolute",
+      "is_circular": true,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "source": "b",
+      "target": "c",
+      "import_type": "absolute",
+      "is_circular": true,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "source": "c",
+      "target": "a",
+      "import_type": "absolute",
+      "is_circular": true,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "source": "d",
+      "target": "a",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        2
+      ]
+    }
+  ],
+  "summary": {
+    "total_files": 4,
+    "total_edges": 4,
+    "cycles": [
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "cycle_groups": [
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "cycles_truncated": false
+  },
+  "diagnostics": []
+}
