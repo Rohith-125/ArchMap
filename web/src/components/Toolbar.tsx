@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+﻿import { useRef } from 'react';
 
 type Props = {
   fileName: string | null;
@@ -10,12 +10,19 @@ type Props = {
   cyclesOnly: boolean;
   minComplexity: number;
   maxComplexity: number;
+  hideTests: boolean;
+  testCount: number;
+  showLegend: boolean;
+  hasGraph: boolean;
   onOpenFile: (file: File) => void;
   onQueryChange: (value: string) => void;
   onQuerySubmit: () => void;
   onCyclesOnlyChange: (value: boolean) => void;
   onMinComplexityChange: (value: number) => void;
+  onHideTestsChange: (value: boolean) => void;
+  onShowLegendChange: (value: boolean) => void;
   onResetFilters: () => void;
+  onClearGraph: () => void;
 };
 
 export function Toolbar(props: Props) {
@@ -67,6 +74,29 @@ export function Toolbar(props: Props) {
       </div>
 
       <div className="toolbar-group">
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <input
+            type="checkbox"
+            checked={props.hideTests}
+            disabled={props.testCount === 0}
+            onChange={(e) => props.onHideTestsChange(e.target.checked)}
+          />
+          <span>Hide tests ({props.testCount})</span>
+        </label>
+      </div>
+
+      <div className="toolbar-group">
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <input
+            type="checkbox"
+            checked={props.showLegend}
+            onChange={(e) => props.onShowLegendChange(e.target.checked)}
+          />
+          <span>Show legend</span>
+        </label>
+      </div>
+
+      <div className="toolbar-group">
         <label htmlFor="complexity-slider" className="muted">Min complexity</label>
         <input
           id="complexity-slider"
@@ -81,6 +111,7 @@ export function Toolbar(props: Props) {
 
       <div className="toolbar-group">
         <button type="button" onClick={props.onResetFilters}>Reset filters</button>
+        <button type="button" onClick={props.onClearGraph} disabled={!props.hasGraph}>Clear graph</button>
       </div>
 
       <div className="toolbar-spacer" />

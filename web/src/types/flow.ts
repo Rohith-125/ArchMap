@@ -1,4 +1,4 @@
-import type { Edge, Node } from '@xyflow/react';
+﻿import type { Edge, Node } from '@xyflow/react';
 import type { GraphEdge, GraphNode } from './graph';
 
 export type ModuleNodeData = GraphNode & {
@@ -18,4 +18,5 @@ export type ViewState = {
   query: string;
   cyclesOnly: boolean;
   minComplexity: number;
+  hideTests: boolean;
 };

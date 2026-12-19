@@ -1,4 +1,4 @@
-import { MarkerType } from '@xyflow/react';
+﻿import { MarkerType } from '@xyflow/react';
 import type { ArchGraph } from '../types/graph';
 import type { ImportEdge, ModuleNode } from '../types/flow';
 
@@ -21,9 +21,11 @@ export function buildElements(graph: ArchGraph): { nodes: ModuleNode[]; edges: I
   }));
 
   const edges: ImportEdge[] = graph.edges.map((edge) => ({
-    id: `${edge.source}->${edge.target}`,
+    id: `${edge.source}->${edge.target}:${edge.import_type}`,
     source: edge.source,
     target: edge.target,
+    type: 'smoothstep',
+    pathOptions: { borderRadius: 12, offset: 24 },
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
     data: { ...edge },
     className: edge.is_circular ? 'edge-circular' : undefined,

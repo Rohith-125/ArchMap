@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseGraph } from '../utils/parseGraph';
@@ -56,6 +56,7 @@ describe('graph logic', () => {
       query: '',
       cyclesOnly: true,
       minComplexity: 1,
+      hideTests: false,
     });
     expect(view.nodes.filter((n) => !n.hidden).length).toBe(3);
     expect(view.edges.filter((e) => !e.hidden).length).toBe(3);
@@ -70,8 +71,10 @@ describe('graph logic', () => {
       query: '',
       cyclesOnly: false,
       minComplexity: 26,
+      hideTests: false,
     });
     expect(view.nodes.filter((n) => !n.hidden).length).toBe(4);
     expect(view.edges.filter((e) => !e.hidden).length).toBe(1);
   });
 });
+

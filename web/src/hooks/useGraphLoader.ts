@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseGraph } from '../utils/parseGraph';
 import type { ArchGraph } from '../types/graph';
 
@@ -26,7 +26,6 @@ export function useGraphLoader() {
     try {
       const parsed = parseGraph(JSON.parse(text) as unknown);
       if (source === 'file') {
-        // Invalidate any in-flight default fetch.
         requestRef.current += 1;
       }
       setState((prev) => ({
@@ -40,7 +39,6 @@ export function useGraphLoader() {
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Could not parse graph JSON.';
       if (source === 'default') {
-        // Missing/unparsable default graph: show empty state, no scary banner.
         setState((prev) => ({
           ...prev,
           loading: false,
@@ -61,42 +59,41 @@ export function useGraphLoader() {
   }, []);
 
   const loadFile = useCallback(async (file: File) => {
-    // Mark user action so stale default fetch cannot overwrite.
     requestRef.current += 1;
     const text = await file.text();
     loadText(text, file.name, 'file');
   }, [loadText]);
 
-  useEffect(() => {
+  const fetchDefault = useCallback(async () => {
     const requestId = ++requestRef.current;
-    const controller = new AbortController();
-
-    (async () => {
-      try {
-        const res = await fetch('/graph.json', { signal: controller.signal });
-        if (requestId !== requestRef.current) return;
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const text = await res.text();
-        if (requestId !== requestRef.current) return;
-        // Vite may return index.html for missing files; parseGraph/JSON.parse will fail and we show empty state.
-        loadText(text, 'graph.json', 'default');
-      } catch {
-        if (controller.signal.aborted || requestId !== requestRef.current) return;
-        // Missing/unavailable default: show empty state.
-        setState((prev) => ({
-          ...prev,
-          loading: false,
-          error: prev.graph ? prev.error : null,
-        }));
-      }
-    })();
-
-    return () => {
-      controller.abort();
-    };
+    setState((prev) => ({ ...prev, loading: true, error: prev.error }));
+    try {
+      const res = await fetch('/graph.json');
+      if (requestId !== requestRef.current) return;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      if (requestId !== requestRef.current) return;
+      loadText(text, 'graph.json', 'default');
+    } catch {
+      if (requestId !== requestRef.current) return;
+      setState((prev) => ({ ...prev, loading: false, error: prev.graph ? prev.error : null }));
+    }
   }, [loadText]);
 
-  return { state, loadFile };
+  const clearGraph = useCallback(() => {
+    requestRef.current += 1;
+    setState((prev) => ({ graph: null, fileName: null, error: null, loading: false, loadId: prev.loadId + 1 }));
+  }, []);
+
+  const loadSample = useCallback(() => {
+    void fetchDefault();
+  }, [fetchDefault]);
+
+  useEffect(() => {
+    // The initial fetch must set state; loading starts true to avoid an empty-state flash.
+    // eslint-disable-next-line react/set-state-in-effect
+    void fetchDefault();
+  }, [fetchDefault]);
+
+  return { state, loadFile, clearGraph, loadSample };
 }

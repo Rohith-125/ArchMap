@@ -30,6 +30,9 @@ Understanding unfamiliar codebases and catching architectural rot (like tight co
 
 - **Visual Encoding:** Nodes are color-coded by cyclomatic complexity and sized by fan-in; circular edges highlight in red.
 - **Blast Radius Inspection:** Click any module to highlight its direct upstream dependents and downstream dependencies while dimming unrelated nodes.
+- **Impact Analysis:** See direct and indirect dependents with hop counts, an impact percentage, and exact import line numbers.
+- **Hide Tests:** Remove `tests.*` modules from the view and re-flow the remaining graph in one toggle.
+- **Function Breakdown:** Inspect per-function cyclomatic complexity with severity flags for functions above 10 and above 20.
 - **Filtering & Search:** Filter by minimum complexity threshold, search by module path, and isolate circular import chains with one toggle.
 - **Local-First Loading:** Load any `graph.json` directly in the browser via the **Open graph.json** button.
 

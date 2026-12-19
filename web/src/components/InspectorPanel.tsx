@@ -1,13 +1,18 @@
-import type { ArchGraph, GraphNode } from '../types/graph';
+﻿import type { ArchGraph, GraphNode } from '../types/graph';
+import type { ImpactResult } from '../utils/impact';
+import { formatImpactSummary } from '../utils/impact';
+import { FunctionBreakdown } from './FunctionBreakdown';
+import { ImpactSection } from './ImpactSection';
 
 type Props = {
   graph: ArchGraph | null;
   selected: GraphNode | null;
+  impact: ImpactResult | null;
   hiddenNodeIds: Set<string>;
   onSelectNode: (id: string) => void;
 };
 
-export function InspectorPanel({ graph, selected, hiddenNodeIds, onSelectNode }: Props) {
+export function InspectorPanel({ graph, selected, impact, hiddenNodeIds, onSelectNode }: Props) {
   if (!graph) {
     return (
       <aside className="inspector" aria-label="Inspector panel">
@@ -36,14 +41,13 @@ export function InspectorPanel({ graph, selected, hiddenNodeIds, onSelectNode }:
     );
   }
 
-  const incoming = graph.edges.filter((e) => e.target === selected.id);
-  const outgoing = graph.edges.filter((e) => e.source === selected.id);
-
   return (
     <aside className="inspector" aria-label="Inspector panel">
       <h2>Module</h2>
       <div className="module-id">{selected.id}</div>
       <div className="module-path">{selected.path}</div>
+
+      {impact && <p className="impact-summary">{formatImpactSummary(impact)}</p>}
 
       <div className="stat-grid">
         <div className="stat"><span className="stat-label">Lines of code</span><div className="stat-value">{selected.lines_of_code}</div></div>
@@ -52,43 +56,15 @@ export function InspectorPanel({ graph, selected, hiddenNodeIds, onSelectNode }:
         <div className="stat"><span className="stat-label">Fan-in / out</span><div className="stat-value">{selected.fan_in} / {selected.fan_out}</div></div>
       </div>
 
-      <div className="section">
-        <h3 className="section-title">Incoming internal imports ({incoming.length})</h3>
-        {incoming.length === 0 ? <div className="muted">None</div> : (
-          <ul className="import-list">
-            {incoming.map((edge) => {
-              const hidden = hiddenNodeIds.has(edge.source);
-              return (
-                <li key={`${edge.source}->${edge.target}`} className="import-item">
-                  <button type="button" className="import-link" disabled={hidden} onClick={() => onSelectNode(edge.source)} title={hidden ? 'Hidden by current filters' : `Select ${edge.source}`}>
-                    {edge.source}
-                  </button>
-                  <span className="import-meta">line {edge.lines.join(', ')}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      <FunctionBreakdown functions={selected.functions} modulePath={selected.path} />
 
-      <div className="section">
-        <h3 className="section-title">Outgoing internal imports ({outgoing.length})</h3>
-        {outgoing.length === 0 ? <div className="muted">None</div> : (
-          <ul className="import-list">
-            {outgoing.map((edge) => {
-              const hidden = hiddenNodeIds.has(edge.target);
-              return (
-                <li key={`${edge.source}->${edge.target}`} className="import-item">
-                  <button type="button" className="import-link" disabled={hidden} onClick={() => onSelectNode(edge.target)} title={hidden ? 'Hidden by current filters' : `Select ${edge.target}`}>
-                    {edge.target}
-                  </button>
-                  <span className="import-meta">line {edge.lines.join(', ')}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      <ImpactSection
+        impact={impact}
+        edges={graph.edges}
+        hiddenNodeIds={hiddenNodeIds}
+        onSelectNode={onSelectNode}
+        showSummary={false}
+      />
 
       <div className="section">
         <h3 className="section-title">External imports ({selected.external_imports.length})</h3>

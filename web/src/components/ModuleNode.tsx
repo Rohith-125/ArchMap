@@ -1,4 +1,4 @@
-import { Handle, Position, type NodeProps } from '@xyflow/react';
+﻿import { Handle, Position, type NodeProps } from '@xyflow/react';
 import type { ModuleNode as ModuleNodeType } from '../types/flow';
 
 function complexityColor(complexity: number): string {
@@ -11,7 +11,7 @@ function complexityColor(complexity: number): string {
 export function ModuleNode({ data, selected }: NodeProps<ModuleNodeType>) {
   const color = complexityColor(data.cyclomatic_complexity);
   return (
-    <div className={`module-node ${selected ? 'selected' : ''}`} title={`${data.id}\n${data.path}`}>
+    <div className={`module-node ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} />
       <div className="module-stripe" style={{ backgroundColor: color }} />
       <div className="module-id">{data.id}</div>

@@ -281,7 +281,7 @@ code, .mono { font-family: var(--mono); }
 /* Legend */
 .legend {
   position: absolute;
-  left: 12px;
+  left: 52px;
   bottom: 12px;
   background: rgba(28, 36, 48, 0.94);
   border: 1px solid var(--border);
@@ -310,3 +310,93 @@ code, .mono { font-family: var(--mono); }
   .canvas-shell { min-height: 60vh; border-right: none; border-bottom: 1px solid var(--border); }
   .inspector { min-height: 240px; }
 }
+/* v1.1 additions */
+.graph-zoom-controls {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.graph-zoom-controls button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #1c2430;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.graph-zoom-controls button + button { border-top: 1px solid var(--border); }
+.graph-zoom-controls button:hover { background: #2a384c; }
+.graph-zoom-controls button:focus-visible { outline: 2px solid #9ac1ff; outline-offset: -2px; }
+
+.module-node-wrap.is-indirect .module-node {
+  border: 1px dashed rgba(122, 162, 247, 0.6);
+  box-shadow: none;
+}
+.react-flow__edge.is-path .react-flow__edge-path {
+  stroke: #7aa2f7;
+  stroke-opacity: 0.6;
+  stroke-width: 1.8;
+}
+
+.legend-line.dependent { border-top-color: #7aa2f7; }
+.legend-line.indirect { border-top-color: #7aa2f7; border-top-style: dashed; opacity: 0.8; }
+
+.node-tooltip {
+  position: fixed;
+  z-index: 1000;
+  width: 260px;
+  background: #1c2430;
+  border: 1px solid #3a4758;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  pointer-events: none;
+  color: #d8dee9;
+  font-size: 12px;
+}
+.node-tooltip-title { font-family: var(--mono); font-size: 12px; margin-bottom: 4px; word-break: break-word; }
+.node-tooltip-path { color: var(--muted); font-family: var(--mono); font-size: 11px; margin-bottom: 8px; word-break: break-word; }
+.node-tooltip-grid { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.node-tooltip-label { color: var(--muted); }
+
+.section-header-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.small { font-size: 11px; }
+.function-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.function-row { display:grid; grid-template-columns: minmax(0,1fr) auto 72px auto; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid rgba(46,58,74,0.5); font-size:11px; }
+.function-row.severity-warn { border-left: 3px solid #d4aa4a; padding-left: 6px; }
+.function-row.severity-high { border-left: 3px solid #e5484d; padding-left: 6px; }
+.function-name-btn { background:none; border:none; padding:0; margin:0; text-align:left; color:inherit; cursor:pointer; min-width:0; }
+.function-name-btn:hover .function-name { color:#fff; }
+.function-name { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.function-line { color: var(--muted); }
+.function-bar-wrap { height: 6px; background: #111821; border-radius: 999px; overflow:hidden; border:1px solid #2e3a4a; }
+.function-bar { height:100%; background:#5b8da6; }
+.function-bar.severity-warn, .severity-badge.severity-warn { background:#d4aa4a; color:#1a1a1a; }
+.function-bar.severity-high, .severity-badge.severity-high { background:#e5484d; color:#fff; }
+.function-bar.severity-ok { background:#5b8da6; }
+.severity-badge { font-size:10px; padding:1px 6px; border-radius:999px; background:#314055; color:#d8dee9; min-width:28px; text-align:center; font-family:var(--mono); }
+.severity-badge.severity-warn { background:#d4aa4a; color:#1a1a1a; }
+.severity-badge.severity-high { background:#e5484d; color:#fff; }
+.link-button { background:none; border:none; padding:6px 0; color:#9ac1ff; cursor:pointer; text-decoration:underline; font-size:12px; }
+.link-button:hover { color:#c3daff; }
+
+.impact-summary { margin: 0 0 10px; color: #d8dee9; font-size: 13px; }
+.impact-group { margin-bottom: 10px; }
+.impact-group-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; cursor: default; }
+details > summary.impact-group-title { cursor: pointer; }
+
+.dropzone { border: 1px dashed #4a5f78; }
+.dropzone-actions { margin-top: 14px; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; }

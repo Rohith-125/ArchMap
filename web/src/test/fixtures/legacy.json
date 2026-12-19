@@ -1,0 +1,1327 @@
+{
+  "schema_version": "1.0",
+  "nodes": [
+    {
+      "id": "archmap",
+      "path": "src/archmap/__init__.py"
+    },
+    {
+      "id": "archmap.__main__",
+      "path": "src/archmap/__main__.py",
+      "lines_of_code": 3,
+      "function_count": 0,
+      "cyclomatic_complexity": 2,
+      "fan_in": 0,
+      "fan_out": 1,
+      "functions": [],
+      "external_imports": []
+    },
+    {
+      "id": "archmap.cli",
+      "path": "src/archmap/cli.py",
+      "lines_of_code": 48,
+      "function_count": 2,
+      "cyclomatic_complexity": 10,
+      "fan_in": 1,
+      "fan_out": 2,
+      "functions": [
+        {
+          "qualname": "build_parser",
+          "line": 13,
+          "complexity": 2
+        },
+        {
+          "qualname": "main",
+          "line": 28,
+          "complexity": 8
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "argparse",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "sys",
+          "category": "stdlib",
+          "line": 4
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 5
+        },
+        {
+          "module": "pydantic",
+          "category": "third_party",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "archmap.core",
+      "path": "src/archmap/core/__init__.py",
+      "lines_of_code": 1,
+      "function_count": 0,
+      "cyclomatic_complexity": 1,
+      "fan_in": 0,
+      "fan_out": 0,
+      "functions": [],
+      "external_imports": []
+    },
+    {
+      "id": "archmap.core.discovery",
+      "path": "src/archmap/core/discovery.py",
+      "lines_of_code": 149,
+      "function_count": 10,
+      "cyclomatic_complexity": 50,
+      "fan_in": 5,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "_is_package_dir",
+          "line": 12,
+          "complexity": 1
+        },
+        {
+          "qualname": "_find_source_root",
+          "line": 16,
+          "complexity": 6
+        },
+        {
+          "qualname": "_module_name_for",
+          "line": 31,
+          "complexity": 8
+        },
+        {
+          "qualname": "_is_relative_to",
+          "line": 51,
+          "complexity": 2
+        },
+        {
+          "qualname": "_load_gitignore",
+          "line": 59,
+          "complexity": 7
+        },
+        {
+          "qualname": "_matches_gitignore",
+          "line": 75,
+          "complexity": 6
+        },
+        {
+          "qualname": "_should_skip_dir",
+          "line": 87,
+          "complexity": 3
+        },
+        {
+          "qualname": "discover_python_files",
+          "line": 95,
+          "complexity": 22
+        },
+        {
+          "qualname": "discover_python_files.onerror",
+          "line": 101,
+          "complexity": 2
+        },
+        {
+          "qualname": "_safe_rel_path",
+          "line": 184,
+          "complexity": 2
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "fnmatch",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "os",
+          "category": "stdlib",
+          "line": 4
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "archmap.core.graph",
+      "path": "src/archmap/core/graph.py",
+      "lines_of_code": 218,
+      "function_count": 6,
+      "cyclomatic_complexity": 65,
+      "fan_in": 2,
+      "fan_out": 2,
+      "functions": [
+        {
+          "qualname": "_merge_edges",
+          "line": 9,
+          "complexity": 3
+        },
+        {
+          "qualname": "_build_adjacency",
+          "line": 29,
+          "complexity": 6
+        },
+        {
+          "qualname": "_tarjan_scc",
+          "line": 41,
+          "complexity": 12
+        },
+        {
+          "qualname": "_is_cyclic_component",
+          "line": 97,
+          "complexity": 3
+        },
+        {
+          "qualname": "_enumerate_cycles_in_component",
+          "line": 106,
+          "complexity": 19
+        },
+        {
+          "qualname": "compute_graph_data",
+          "line": 180,
+          "complexity": 27
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "collections",
+          "category": "stdlib",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "archmap.core.metrics",
+      "path": "src/archmap/core/metrics.py",
+      "lines_of_code": 227,
+      "function_count": 31,
+      "cyclomatic_complexity": 61,
+      "fan_in": 2,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "_boolop_complexity",
+          "line": 16,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.__init__",
+          "line": 22,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor._in_function",
+          "line": 30,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor._add",
+          "line": 33,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor._visit_function",
+          "line": 38,
+          "complexity": 4
+        },
+        {
+          "qualname": "_ComplexityVisitor._visit_arguments_in_outer_scope",
+          "line": 65,
+          "complexity": 9
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_FunctionDef",
+          "line": 79,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_AsyncFunctionDef",
+          "line": 83,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_ClassDef",
+          "line": 87,
+          "complexity": 5
+        },
+        {
+          "qualname": "_ComplexityVisitor._qualname",
+          "line": 100,
+          "complexity": 3
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_Lambda",
+          "line": 108,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_If",
+          "line": 114,
+          "complexity": 3
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_For",
+          "line": 123,
+          "complexity": 3
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_AsyncFor",
+          "line": 132,
+          "complexity": 3
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_While",
+          "line": 141,
+          "complexity": 3
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_Try",
+          "line": 149,
+          "complexity": 7
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_TryStar",
+          "line": 164,
+          "complexity": 7
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_BoolOp",
+          "line": 178,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_IfExp",
+          "line": 183,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_comprehension",
+          "line": 189,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_ListComp",
+          "line": 197,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_SetComp",
+          "line": 202,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_DictComp",
+          "line": 207,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_GeneratorExp",
+          "line": 213,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_Match",
+          "line": 218,
+          "complexity": 2
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_match_case",
+          "line": 223,
+          "complexity": 7
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_Assert",
+          "line": 236,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_With",
+          "line": 240,
+          "complexity": 1
+        },
+        {
+          "qualname": "_ComplexityVisitor.visit_AsyncWith",
+          "line": 243,
+          "complexity": 1
+        },
+        {
+          "qualname": "compute_metrics",
+          "line": 247,
+          "complexity": 1
+        },
+        {
+          "qualname": "collect_imports",
+          "line": 259,
+          "complexity": 10
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "ast",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "dataclasses",
+          "category": "stdlib",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "archmap.core.models",
+      "path": "src/archmap/core/models.py",
+      "lines_of_code": 88,
+      "function_count": 1,
+      "cyclomatic_complexity": 8,
+      "fan_in": 9,
+      "fan_out": 0,
+      "functions": [
+        {
+          "qualname": "Graph.check_consistency",
+          "line": 73,
+          "complexity": 8
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "dataclasses",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "typing",
+          "category": "stdlib",
+          "line": 4
+        },
+        {
+          "module": "pydantic",
+          "category": "third_party",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "archmap.core.parsing",
+      "path": "src/archmap/core/parsing.py",
+      "lines_of_code": 84,
+      "function_count": 4,
+      "cyclomatic_complexity": 22,
+      "fan_in": 4,
+      "fan_out": 2,
+      "functions": [
+        {
+          "qualname": "_count_loc",
+          "line": 11,
+          "complexity": 11
+        },
+        {
+          "qualname": "_line_reader",
+          "line": 42,
+          "complexity": 1
+        },
+        {
+          "qualname": "_line_reader.readline",
+          "line": 44,
+          "complexity": 2
+        },
+        {
+          "qualname": "parse_file",
+          "line": 52,
+          "complexity": 11
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "ast",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "tokenize",
+          "category": "stdlib",
+          "line": 4
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "archmap.core.resolver",
+      "path": "src/archmap/core/resolver.py",
+      "lines_of_code": 148,
+      "function_count": 8,
+      "cyclomatic_complexity": 44,
+      "fan_in": 2,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "_top_level",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "qualname": "_is_internal_module",
+          "line": 14,
+          "complexity": 1
+        },
+        {
+          "qualname": "_classify_external",
+          "line": 18,
+          "complexity": 2
+        },
+        {
+          "qualname": "_resolve_relative_base",
+          "line": 25,
+          "complexity": 5
+        },
+        {
+          "qualname": "resolve_imports_for_module",
+          "line": 39,
+          "complexity": 7
+        },
+        {
+          "qualname": "_resolve_import_statement",
+          "line": 75,
+          "complexity": 8
+        },
+        {
+          "qualname": "_resolve_from_statement",
+          "line": 104,
+          "complexity": 24
+        },
+        {
+          "qualname": "_is_internal_top_level",
+          "line": 188,
+          "complexity": 3
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "sys",
+          "category": "stdlib",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "archmap.pipeline",
+      "path": "src/archmap/pipeline.py",
+      "lines_of_code": 36,
+      "function_count": 1,
+      "cyclomatic_complexity": 5,
+      "fan_in": 1,
+      "fan_out": 4,
+      "functions": [
+        {
+          "qualname": "analyze_path",
+          "line": 11,
+          "complexity": 5
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "archmap.serialize",
+      "path": "src/archmap/serialize.py",
+      "lines_of_code": 10,
+      "function_count": 2,
+      "cyclomatic_complexity": 1,
+      "fan_in": 1,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "graph_to_json",
+          "line": 9,
+          "complexity": 1
+        },
+        {
+          "qualname": "write_graph",
+          "line": 16,
+          "complexity": 1
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "json",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "tests.conftest",
+      "path": "tests/conftest.py",
+      "lines_of_code": 43,
+      "function_count": 3,
+      "cyclomatic_complexity": 3,
+      "fan_in": 0,
+      "fan_out": 0,
+      "functions": [
+        {
+          "qualname": "project_factory",
+          "line": 16,
+          "complexity": 1
+        },
+        {
+          "qualname": "project_factory._make",
+          "line": 17,
+          "complexity": 2
+        },
+        {
+          "qualname": "cycle3_project",
+          "line": 29,
+          "complexity": 1
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "sys",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 4
+        },
+        {
+          "module": "pytest",
+          "category": "third_party",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "tests.test_cli",
+      "path": "tests/test_cli.py",
+      "lines_of_code": 63,
+      "function_count": 6,
+      "cyclomatic_complexity": 5,
+      "fan_in": 0,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "_run_cli",
+          "line": 11,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_cli_analyze_writes_graph_and_exit_0_on_cycle",
+          "line": 20,
+          "complexity": 4
+        },
+        {
+          "qualname": "test_cli_scan_alias_works",
+          "line": 51,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_cli_exit_2_on_missing_path",
+          "line": 58,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_cli_exit_2_on_bad_args",
+          "line": 65,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_cli_prints_diagnostics_to_stderr_and_exits_0",
+          "line": 70,
+          "complexity": 2
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "json",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "subprocess",
+          "category": "stdlib",
+          "line": 4
+        },
+        {
+          "module": "sys",
+          "category": "stdlib",
+          "line": 5
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "tests.test_discovery",
+      "path": "tests/test_discovery.py",
+      "lines_of_code": 54,
+      "function_count": 5,
+      "cyclomatic_complexity": 7,
+      "fan_in": 0,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "test_discovery_ignores_dirs_and_sorts",
+          "line": 8,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_discovery_skips_pyvenv_cfg_dir",
+          "line": 25,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_discovery_module_collision_package_wins",
+          "line": 38,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_discovery_unreadable_dir_records_diagnostic",
+          "line": 53,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_discovery_unreadable_dir_records_diagnostic.fake_scandir",
+          "line": 59,
+          "complexity": 2
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "os",
+          "category": "stdlib",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "tests.test_graph",
+      "path": "tests/test_graph.py",
+      "lines_of_code": 78,
+      "function_count": 6,
+      "cyclomatic_complexity": 16,
+      "fan_in": 0,
+      "fan_out": 3,
+      "functions": [
+        {
+          "qualname": "_build",
+          "line": 8,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_graph_acyclic_chain",
+          "line": 15,
+          "complexity": 4
+        },
+        {
+          "qualname": "test_graph_self_loop",
+          "line": 38,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_graph_cycle3_fixture",
+          "line": 48,
+          "complexity": 4
+        },
+        {
+          "qualname": "test_graph_two_overlapping_cycles",
+          "line": 62,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_graph_truncation",
+          "line": 79,
+          "complexity": 7
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "tests.test_metrics",
+      "path": "tests/test_metrics.py",
+      "lines_of_code": 101,
+      "function_count": 8,
+      "cyclomatic_complexity": 5,
+      "fan_in": 0,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "_metrics",
+          "line": 8,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_complexity_counts_branches_and_boolean_chains",
+          "line": 12,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_complexity_loops_try_and_match",
+          "line": 28,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_complexity_try_star",
+          "line": 58,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_comprehension_complexity",
+          "line": 73,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_nested_function_has_own_score",
+          "line": 83,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_lambda_counts_toward_enclosing_scope",
+          "line": 101,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_file_complexity_is_not_sum_of_functions",
+          "line": 112,
+          "complexity": 3
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "ast",
+          "category": "stdlib",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "tests.test_models",
+      "path": "tests/test_models.py",
+      "lines_of_code": 74,
+      "function_count": 8,
+      "cyclomatic_complexity": 1,
+      "fan_in": 0,
+      "fan_out": 1,
+      "functions": [
+        {
+          "qualname": "_node",
+          "line": 9,
+          "complexity": 1
+        },
+        {
+          "qualname": "_graph",
+          "line": 23,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_models_reject_extra_fields",
+          "line": 39,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_models_reject_bad_counts",
+          "line": 55,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_graph_rejects_dangling_edges",
+          "line": 64,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_graph_rejects_duplicate_node_ids",
+          "line": 71,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_graph_rejects_summary_mismatch",
+          "line": 77,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_diagnostic_kind_validation",
+          "line": 90,
+          "complexity": 1
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "pytest",
+          "category": "third_party",
+          "line": 3
+        },
+        {
+          "module": "pydantic",
+          "category": "third_party",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "tests.test_parsing",
+      "path": "tests/test_parsing.py",
+      "lines_of_code": 53,
+      "function_count": 6,
+      "cyclomatic_complexity": 4,
+      "fan_in": 0,
+      "fan_out": 2,
+      "functions": [
+        {
+          "qualname": "_parse_single",
+          "line": 9,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_parsing_syntax_error",
+          "line": 15,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_parsing_bad_encoding",
+          "line": 23,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_parsing_permission_error",
+          "line": 34,
+          "complexity": 1
+        },
+        {
+          "qualname": "test_parsing_permission_error.fake_open",
+          "line": 40,
+          "complexity": 2
+        },
+        {
+          "qualname": "test_parsing_counts_loc_and_collects_imports",
+          "line": 51,
+          "complexity": 1
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        },
+        {
+          "module": "pathlib",
+          "category": "stdlib",
+          "line": 3
+        },
+        {
+          "module": "tokenize",
+          "category": "stdlib",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "tests.test_resolver",
+      "path": "tests/test_resolver.py",
+      "lines_of_code": 107,
+      "function_count": 8,
+      "cyclomatic_complexity": 21,
+      "fan_in": 0,
+      "fan_out": 3,
+      "functions": [
+        {
+          "qualname": "_parse_all",
+          "line": 8,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_resolver_import_and_from_rules",
+          "line": 15,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_resolver_from_import_attribute_vs_module",
+          "line": 30,
+          "complexity": 4
+        },
+        {
+          "qualname": "test_resolver_relative_from_init",
+          "line": 53,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_resolver_too_many_dots_unresolved",
+          "line": 67,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_resolver_src_layout",
+          "line": 82,
+          "complexity": 3
+        },
+        {
+          "qualname": "test_resolver_broken_internal_target_unresolved",
+          "line": 99,
+          "complexity": 5
+        },
+        {
+          "qualname": "test_resolver_external_stdlib_and_third_party",
+          "line": 115,
+          "complexity": 4
+        }
+      ],
+      "external_imports": [
+        {
+          "module": "__future__",
+          "category": "stdlib",
+          "line": 1
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "archmap.__main__",
+      "target": "archmap.cli",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        1
+      ]
+    },
+    {
+      "source": "archmap.cli",
+      "target": "archmap.pipeline",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        9
+      ]
+    },
+    {
+      "source": "archmap.cli",
+      "target": "archmap.serialize",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "source": "archmap.core.discovery",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "source": "archmap.core.graph",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "archmap.core.graph",
+      "target": "archmap.core.resolver",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "source": "archmap.core.metrics",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "source": "archmap.core.parsing",
+      "target": "archmap.core.metrics",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "source": "archmap.core.parsing",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "source": "archmap.core.resolver",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "archmap.pipeline",
+      "target": "archmap.core.discovery",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "archmap.pipeline",
+      "target": "archmap.core.graph",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "source": "archmap.pipeline",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "source": "archmap.pipeline",
+      "target": "archmap.core.parsing",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "source": "archmap.serialize",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "source": "tests.test_cli",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "source": "tests.test_discovery",
+      "target": "archmap.core.discovery",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "tests.test_graph",
+      "target": "archmap.core.discovery",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        3
+      ]
+    },
+    {
+      "source": "tests.test_graph",
+      "target": "archmap.core.graph",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        4
+      ]
+    },
+    {
+      "source": "tests.test_graph",
+      "target": "archmap.core.parsing",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "tests.test_metrics",
+      "target": "archmap.core.metrics",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "tests.test_models",
+      "target": "archmap.core.models",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "source": "tests.test_parsing",
+      "target": "archmap.core.discovery",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "source": "tests.test_parsing",
+      "target": "archmap.core.parsing",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "source": "tests.test_resolver",
+      "target": "archmap.core.discovery",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        3
+      ]
+    },
+    {
+      "source": "tests.test_resolver",
+      "target": "archmap.core.parsing",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        4
+      ]
+    },
+    {
+      "source": "tests.test_resolver",
+      "target": "archmap.core.resolver",
+      "import_type": "absolute",
+      "is_circular": false,
+      "lines": [
+        5
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-export type ExternalCategory = 'stdlib' | 'third_party' | 'unresolved';
+﻿export type ExternalCategory = 'stdlib' | 'third_party' | 'unresolved';
 export type ImportType = 'absolute' | 'relative';
 export type DiagnosticKind =
   | 'unreadable'
@@ -8,8 +8,8 @@ export type DiagnosticKind =
   | 'module_collision';
 
 export type FunctionMetric = {
-  qualname: string;
-  line: number;
+  name: string;
+  lineno: number;
   complexity: number;
 };
 
