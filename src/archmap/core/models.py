@@ -11,8 +11,8 @@ class Strict(BaseModel):
 
 
 class FunctionMetric(Strict):
-    qualname: str
-    line: int = Field(ge=1)
+    name: str
+    lineno: int = Field(ge=1)
     complexity: int = Field(ge=1)
 
 
@@ -30,7 +30,7 @@ class Node(Strict):
     cyclomatic_complexity: int = Field(ge=1)
     fan_in: int = Field(ge=0)
     fan_out: int = Field(ge=0)
-    functions: list[FunctionMetric]
+    functions: list[FunctionMetric] = Field(default_factory=list)
     external_imports: list[ExternalImport]
 
 

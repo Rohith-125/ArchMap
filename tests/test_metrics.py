@@ -23,6 +23,8 @@ def f(x, y, z):
     fn = m.functions[0]
     # base 1 + if 1 + boolop and (3 operands => +2) + elif (if) 1 + boolop or (+1) = 6
     assert fn.complexity == 6
+    assert fn.name == "f"
+    assert fn.lineno == 2
 
 
 def test_complexity_loops_try_and_match() -> None:
@@ -48,11 +50,13 @@ def g(x):
             return 0
 """
     m = _metrics(src)
-    by_name = {f.qualname: f.complexity for f in m.functions}
+    by_name = {f.name: f for f in m.functions}
     # f: base1 + for1 + while1 + except1 + except1 = 5
-    assert by_name["f"] == 5
+    assert by_name["f"].complexity == 5
+    assert by_name["f"].lineno == 2
     # g: base1 + case 1 (+1) + case _ if guard (+1) + unguarded wildcard (+0) = 3
-    assert by_name["g"] == 3
+    assert by_name["g"].complexity == 3
+    assert by_name["g"].lineno == 13
 
 
 def test_complexity_try_star() -> None:
@@ -92,7 +96,7 @@ def outer(x):
     return inner
 """
     m = _metrics(src)
-    by_name = {f.qualname: f.complexity for f in m.functions}
+    by_name = {f.name: f.complexity for f in m.functions}
     assert by_name["outer"] == 2  # base1 + if1
     assert by_name["outer.inner"] == 3  # base1 + if1 + and1
     assert m.function_count == 2
@@ -127,3 +131,40 @@ def b():
     assert m.file_complexity == 4
     assert sum(f.complexity for f in m.functions) == 4  # base+1 each
     assert m.file_complexity != sum(f.complexity for f in m.functions) + 1  # sanity: not sum+file base in that naive way
+def test_functions_sorted_by_complexity_desc_and_include_class_methods() -> None:
+    src = """
+def low():
+    return 1
+
+def high(x):
+    if x:
+        if x > 1:
+            return x
+    return 0
+
+class C:
+    def method(self, v):
+        if v and v > 0:
+            return v
+        return 0
+
+    async def aio(self, v):
+        for i in range(v):
+            if i:
+                return i
+        return 0
+"""
+    m = _metrics(src)
+    complexities = [f.complexity for f in m.functions]
+    # descending by complexity, tie-broken by lineno then name
+    assert complexities == sorted(complexities, reverse=True)
+    by_name = {f.name: f for f in m.functions}
+    assert by_name["high"].complexity == 3
+    assert by_name["C.method"].complexity == 3
+    assert by_name["C.aio"].complexity == 3
+    assert by_name["C.method"].lineno == 12
+    assert by_name["C.aio"].lineno == 17
+    assert by_name["low"].lineno == 2
+    assert m.function_count == 4
+    # hottest-first, then lineno tie-break
+    assert [f.name for f in m.functions] == ["high", "C.method", "C.aio", "low"]

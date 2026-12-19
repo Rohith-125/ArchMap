@@ -33,14 +33,14 @@
       "fan_out": 2,
       "functions": [
         {
-          "qualname": "build_parser",
-          "line": 13,
-          "complexity": 2
+          "name": "main",
+          "lineno": 28,
+          "complexity": 8
         },
         {
-          "qualname": "main",
-          "line": 28,
-          "complexity": 8
+          "name": "build_parser",
+          "lineno": 13,
+          "complexity": 2
         }
       ],
       "external_imports": [
@@ -92,54 +92,54 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "_is_package_dir",
-          "line": 12,
-          "complexity": 1
-        },
-        {
-          "qualname": "_find_source_root",
-          "line": 16,
-          "complexity": 6
-        },
-        {
-          "qualname": "_module_name_for",
-          "line": 31,
-          "complexity": 8
-        },
-        {
-          "qualname": "_is_relative_to",
-          "line": 51,
-          "complexity": 2
-        },
-        {
-          "qualname": "_load_gitignore",
-          "line": 59,
-          "complexity": 7
-        },
-        {
-          "qualname": "_matches_gitignore",
-          "line": 75,
-          "complexity": 6
-        },
-        {
-          "qualname": "_should_skip_dir",
-          "line": 87,
-          "complexity": 3
-        },
-        {
-          "qualname": "discover_python_files",
-          "line": 95,
+          "name": "discover_python_files",
+          "lineno": 95,
           "complexity": 22
         },
         {
-          "qualname": "discover_python_files.onerror",
-          "line": 101,
+          "name": "_module_name_for",
+          "lineno": 31,
+          "complexity": 8
+        },
+        {
+          "name": "_load_gitignore",
+          "lineno": 59,
+          "complexity": 7
+        },
+        {
+          "name": "_find_source_root",
+          "lineno": 16,
+          "complexity": 6
+        },
+        {
+          "name": "_matches_gitignore",
+          "lineno": 75,
+          "complexity": 6
+        },
+        {
+          "name": "_should_skip_dir",
+          "lineno": 87,
+          "complexity": 3
+        },
+        {
+          "name": "_is_relative_to",
+          "lineno": 51,
           "complexity": 2
         },
         {
-          "qualname": "_safe_rel_path",
-          "line": 184,
+          "name": "discover_python_files.onerror",
+          "lineno": 101,
           "complexity": 2
+        },
+        {
+          "name": "_safe_rel_path",
+          "lineno": 184,
+          "complexity": 2
+        },
+        {
+          "name": "_is_package_dir",
+          "lineno": 12,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -175,34 +175,34 @@
       "fan_out": 2,
       "functions": [
         {
-          "qualname": "_merge_edges",
-          "line": 9,
-          "complexity": 3
+          "name": "compute_graph_data",
+          "lineno": 180,
+          "complexity": 27
         },
         {
-          "qualname": "_build_adjacency",
-          "line": 29,
-          "complexity": 6
-        },
-        {
-          "qualname": "_tarjan_scc",
-          "line": 41,
-          "complexity": 12
-        },
-        {
-          "qualname": "_is_cyclic_component",
-          "line": 97,
-          "complexity": 3
-        },
-        {
-          "qualname": "_enumerate_cycles_in_component",
-          "line": 106,
+          "name": "_enumerate_cycles_in_component",
+          "lineno": 106,
           "complexity": 19
         },
         {
-          "qualname": "compute_graph_data",
-          "line": 180,
-          "complexity": 27
+          "name": "_tarjan_scc",
+          "lineno": 41,
+          "complexity": 12
+        },
+        {
+          "name": "_build_adjacency",
+          "lineno": 29,
+          "complexity": 6
+        },
+        {
+          "name": "_merge_edges",
+          "lineno": 9,
+          "complexity": 3
+        },
+        {
+          "name": "_is_cyclic_component",
+          "lineno": 97,
+          "complexity": 3
         }
       ],
       "external_imports": [
@@ -228,159 +228,159 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "_boolop_complexity",
-          "line": 16,
-          "complexity": 1
+          "name": "collect_imports",
+          "lineno": 259,
+          "complexity": 10
         },
         {
-          "qualname": "_ComplexityVisitor.__init__",
-          "line": 22,
-          "complexity": 1
-        },
-        {
-          "qualname": "_ComplexityVisitor._in_function",
-          "line": 30,
-          "complexity": 1
-        },
-        {
-          "qualname": "_ComplexityVisitor._add",
-          "line": 33,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor._visit_function",
-          "line": 38,
-          "complexity": 4
-        },
-        {
-          "qualname": "_ComplexityVisitor._visit_arguments_in_outer_scope",
-          "line": 65,
+          "name": "_ComplexityVisitor._visit_arguments_in_outer_scope",
+          "lineno": 65,
           "complexity": 9
         },
         {
-          "qualname": "_ComplexityVisitor.visit_FunctionDef",
-          "line": 79,
-          "complexity": 1
+          "name": "_ComplexityVisitor.visit_Try",
+          "lineno": 149,
+          "complexity": 7
         },
         {
-          "qualname": "_ComplexityVisitor.visit_AsyncFunctionDef",
-          "line": 83,
-          "complexity": 1
+          "name": "_ComplexityVisitor.visit_TryStar",
+          "lineno": 164,
+          "complexity": 7
         },
         {
-          "qualname": "_ComplexityVisitor.visit_ClassDef",
-          "line": 87,
+          "name": "_ComplexityVisitor.visit_match_case",
+          "lineno": 223,
+          "complexity": 7
+        },
+        {
+          "name": "_ComplexityVisitor.visit_ClassDef",
+          "lineno": 87,
           "complexity": 5
         },
         {
-          "qualname": "_ComplexityVisitor._qualname",
-          "line": 100,
+          "name": "_ComplexityVisitor._visit_function",
+          "lineno": 38,
+          "complexity": 4
+        },
+        {
+          "name": "_ComplexityVisitor._qualname",
+          "lineno": 100,
           "complexity": 3
         },
         {
-          "qualname": "_ComplexityVisitor.visit_Lambda",
-          "line": 108,
-          "complexity": 1
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_If",
-          "line": 114,
+          "name": "_ComplexityVisitor.visit_If",
+          "lineno": 114,
           "complexity": 3
         },
         {
-          "qualname": "_ComplexityVisitor.visit_For",
-          "line": 123,
+          "name": "_ComplexityVisitor.visit_For",
+          "lineno": 123,
           "complexity": 3
         },
         {
-          "qualname": "_ComplexityVisitor.visit_AsyncFor",
-          "line": 132,
+          "name": "_ComplexityVisitor.visit_AsyncFor",
+          "lineno": 132,
           "complexity": 3
         },
         {
-          "qualname": "_ComplexityVisitor.visit_While",
-          "line": 141,
+          "name": "_ComplexityVisitor.visit_While",
+          "lineno": 141,
           "complexity": 3
         },
         {
-          "qualname": "_ComplexityVisitor.visit_Try",
-          "line": 149,
-          "complexity": 7
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_TryStar",
-          "line": 164,
-          "complexity": 7
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_BoolOp",
-          "line": 178,
+          "name": "_ComplexityVisitor._add",
+          "lineno": 33,
           "complexity": 2
         },
         {
-          "qualname": "_ComplexityVisitor.visit_IfExp",
-          "line": 183,
+          "name": "_ComplexityVisitor.visit_BoolOp",
+          "lineno": 178,
+          "complexity": 2
+        },
+        {
+          "name": "_ComplexityVisitor.visit_comprehension",
+          "lineno": 189,
+          "complexity": 2
+        },
+        {
+          "name": "_ComplexityVisitor.visit_ListComp",
+          "lineno": 197,
+          "complexity": 2
+        },
+        {
+          "name": "_ComplexityVisitor.visit_SetComp",
+          "lineno": 202,
+          "complexity": 2
+        },
+        {
+          "name": "_ComplexityVisitor.visit_DictComp",
+          "lineno": 207,
+          "complexity": 2
+        },
+        {
+          "name": "_ComplexityVisitor.visit_GeneratorExp",
+          "lineno": 213,
+          "complexity": 2
+        },
+        {
+          "name": "_ComplexityVisitor.visit_Match",
+          "lineno": 218,
+          "complexity": 2
+        },
+        {
+          "name": "_boolop_complexity",
+          "lineno": 16,
           "complexity": 1
         },
         {
-          "qualname": "_ComplexityVisitor.visit_comprehension",
-          "line": 189,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_ListComp",
-          "line": 197,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_SetComp",
-          "line": 202,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_DictComp",
-          "line": 207,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_GeneratorExp",
-          "line": 213,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_Match",
-          "line": 218,
-          "complexity": 2
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_match_case",
-          "line": 223,
-          "complexity": 7
-        },
-        {
-          "qualname": "_ComplexityVisitor.visit_Assert",
-          "line": 236,
+          "name": "_ComplexityVisitor.__init__",
+          "lineno": 22,
           "complexity": 1
         },
         {
-          "qualname": "_ComplexityVisitor.visit_With",
-          "line": 240,
+          "name": "_ComplexityVisitor._in_function",
+          "lineno": 30,
           "complexity": 1
         },
         {
-          "qualname": "_ComplexityVisitor.visit_AsyncWith",
-          "line": 243,
+          "name": "_ComplexityVisitor.visit_FunctionDef",
+          "lineno": 79,
           "complexity": 1
         },
         {
-          "qualname": "compute_metrics",
-          "line": 247,
+          "name": "_ComplexityVisitor.visit_AsyncFunctionDef",
+          "lineno": 83,
           "complexity": 1
         },
         {
-          "qualname": "collect_imports",
-          "line": 259,
-          "complexity": 10
+          "name": "_ComplexityVisitor.visit_Lambda",
+          "lineno": 108,
+          "complexity": 1
+        },
+        {
+          "name": "_ComplexityVisitor.visit_IfExp",
+          "lineno": 183,
+          "complexity": 1
+        },
+        {
+          "name": "_ComplexityVisitor.visit_Assert",
+          "lineno": 236,
+          "complexity": 1
+        },
+        {
+          "name": "_ComplexityVisitor.visit_With",
+          "lineno": 240,
+          "complexity": 1
+        },
+        {
+          "name": "_ComplexityVisitor.visit_AsyncWith",
+          "lineno": 243,
+          "complexity": 1
+        },
+        {
+          "name": "compute_metrics",
+          "lineno": 247,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -411,8 +411,8 @@
       "fan_out": 0,
       "functions": [
         {
-          "qualname": "Graph.check_consistency",
-          "line": 73,
+          "name": "Graph.check_consistency",
+          "lineno": 73,
           "complexity": 8
         }
       ],
@@ -449,24 +449,24 @@
       "fan_out": 2,
       "functions": [
         {
-          "qualname": "_count_loc",
-          "line": 11,
+          "name": "_count_loc",
+          "lineno": 11,
           "complexity": 11
         },
         {
-          "qualname": "_line_reader",
-          "line": 42,
-          "complexity": 1
+          "name": "parse_file",
+          "lineno": 52,
+          "complexity": 11
         },
         {
-          "qualname": "_line_reader.readline",
-          "line": 44,
+          "name": "_line_reader.readline",
+          "lineno": 44,
           "complexity": 2
         },
         {
-          "qualname": "parse_file",
-          "line": 52,
-          "complexity": 11
+          "name": "_line_reader",
+          "lineno": 42,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -502,44 +502,44 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "_top_level",
-          "line": 10,
-          "complexity": 1
-        },
-        {
-          "qualname": "_is_internal_module",
-          "line": 14,
-          "complexity": 1
-        },
-        {
-          "qualname": "_classify_external",
-          "line": 18,
-          "complexity": 2
-        },
-        {
-          "qualname": "_resolve_relative_base",
-          "line": 25,
-          "complexity": 5
-        },
-        {
-          "qualname": "resolve_imports_for_module",
-          "line": 39,
-          "complexity": 7
-        },
-        {
-          "qualname": "_resolve_import_statement",
-          "line": 75,
-          "complexity": 8
-        },
-        {
-          "qualname": "_resolve_from_statement",
-          "line": 104,
+          "name": "_resolve_from_statement",
+          "lineno": 104,
           "complexity": 24
         },
         {
-          "qualname": "_is_internal_top_level",
-          "line": 188,
+          "name": "_resolve_import_statement",
+          "lineno": 75,
+          "complexity": 8
+        },
+        {
+          "name": "resolve_imports_for_module",
+          "lineno": 39,
+          "complexity": 7
+        },
+        {
+          "name": "_resolve_relative_base",
+          "lineno": 25,
+          "complexity": 5
+        },
+        {
+          "name": "_is_internal_top_level",
+          "lineno": 188,
           "complexity": 3
+        },
+        {
+          "name": "_classify_external",
+          "lineno": 18,
+          "complexity": 2
+        },
+        {
+          "name": "_top_level",
+          "lineno": 10,
+          "complexity": 1
+        },
+        {
+          "name": "_is_internal_module",
+          "lineno": 14,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -565,8 +565,8 @@
       "fan_out": 4,
       "functions": [
         {
-          "qualname": "analyze_path",
-          "line": 11,
+          "name": "analyze_path",
+          "lineno": 11,
           "complexity": 5
         }
       ],
@@ -593,13 +593,13 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "graph_to_json",
-          "line": 9,
+          "name": "graph_to_json",
+          "lineno": 9,
           "complexity": 1
         },
         {
-          "qualname": "write_graph",
-          "line": 16,
+          "name": "write_graph",
+          "lineno": 16,
           "complexity": 1
         }
       ],
@@ -631,18 +631,18 @@
       "fan_out": 0,
       "functions": [
         {
-          "qualname": "project_factory",
-          "line": 16,
-          "complexity": 1
-        },
-        {
-          "qualname": "project_factory._make",
-          "line": 17,
+          "name": "project_factory._make",
+          "lineno": 17,
           "complexity": 2
         },
         {
-          "qualname": "cycle3_project",
-          "line": 29,
+          "name": "project_factory",
+          "lineno": 16,
+          "complexity": 1
+        },
+        {
+          "name": "cycle3_project",
+          "lineno": 29,
           "complexity": 1
         }
       ],
@@ -679,34 +679,34 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "_run_cli",
-          "line": 11,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_cli_analyze_writes_graph_and_exit_0_on_cycle",
-          "line": 20,
+          "name": "test_cli_analyze_writes_graph_and_exit_0_on_cycle",
+          "lineno": 20,
           "complexity": 4
         },
         {
-          "qualname": "test_cli_scan_alias_works",
-          "line": 51,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_cli_exit_2_on_missing_path",
-          "line": 58,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_cli_exit_2_on_bad_args",
-          "line": 65,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_cli_prints_diagnostics_to_stderr_and_exits_0",
-          "line": 70,
+          "name": "test_cli_prints_diagnostics_to_stderr_and_exits_0",
+          "lineno": 70,
           "complexity": 2
+        },
+        {
+          "name": "_run_cli",
+          "lineno": 11,
+          "complexity": 1
+        },
+        {
+          "name": "test_cli_scan_alias_works",
+          "lineno": 51,
+          "complexity": 1
+        },
+        {
+          "name": "test_cli_exit_2_on_missing_path",
+          "lineno": 58,
+          "complexity": 1
+        },
+        {
+          "name": "test_cli_exit_2_on_bad_args",
+          "lineno": 65,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -747,28 +747,28 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "test_discovery_ignores_dirs_and_sorts",
-          "line": 8,
-          "complexity": 2
-        },
-        {
-          "qualname": "test_discovery_skips_pyvenv_cfg_dir",
-          "line": 25,
-          "complexity": 2
-        },
-        {
-          "qualname": "test_discovery_module_collision_package_wins",
-          "line": 38,
-          "complexity": 2
-        },
-        {
-          "qualname": "test_discovery_unreadable_dir_records_diagnostic",
-          "line": 53,
+          "name": "test_discovery_unreadable_dir_records_diagnostic",
+          "lineno": 53,
           "complexity": 3
         },
         {
-          "qualname": "test_discovery_unreadable_dir_records_diagnostic.fake_scandir",
-          "line": 59,
+          "name": "test_discovery_ignores_dirs_and_sorts",
+          "lineno": 8,
+          "complexity": 2
+        },
+        {
+          "name": "test_discovery_skips_pyvenv_cfg_dir",
+          "lineno": 25,
+          "complexity": 2
+        },
+        {
+          "name": "test_discovery_module_collision_package_wins",
+          "lineno": 38,
+          "complexity": 2
+        },
+        {
+          "name": "test_discovery_unreadable_dir_records_diagnostic.fake_scandir",
+          "lineno": 59,
           "complexity": 2
         }
       ],
@@ -800,34 +800,34 @@
       "fan_out": 3,
       "functions": [
         {
-          "qualname": "_build",
-          "line": 8,
+          "name": "test_graph_truncation",
+          "lineno": 79,
+          "complexity": 7
+        },
+        {
+          "name": "test_graph_acyclic_chain",
+          "lineno": 15,
+          "complexity": 4
+        },
+        {
+          "name": "test_graph_cycle3_fixture",
+          "lineno": 48,
+          "complexity": 4
+        },
+        {
+          "name": "_build",
+          "lineno": 8,
           "complexity": 3
         },
         {
-          "qualname": "test_graph_acyclic_chain",
-          "line": 15,
-          "complexity": 4
-        },
-        {
-          "qualname": "test_graph_self_loop",
-          "line": 38,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_graph_cycle3_fixture",
-          "line": 48,
-          "complexity": 4
-        },
-        {
-          "qualname": "test_graph_two_overlapping_cycles",
-          "line": 62,
+          "name": "test_graph_two_overlapping_cycles",
+          "lineno": 62,
           "complexity": 2
         },
         {
-          "qualname": "test_graph_truncation",
-          "line": 79,
-          "complexity": 7
+          "name": "test_graph_self_loop",
+          "lineno": 38,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -841,51 +841,56 @@
     {
       "id": "tests.test_metrics",
       "path": "tests/test_metrics.py",
-      "lines_of_code": 101,
-      "function_count": 8,
-      "cyclomatic_complexity": 5,
+      "lines_of_code": 137,
+      "function_count": 9,
+      "cyclomatic_complexity": 8,
       "fan_in": 0,
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "_metrics",
-          "line": 8,
-          "complexity": 1
+          "name": "test_functions_sorted_by_complexity_desc_and_include_class_methods",
+          "lineno": 134,
+          "complexity": 4
         },
         {
-          "qualname": "test_complexity_counts_branches_and_boolean_chains",
-          "line": 12,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_complexity_loops_try_and_match",
-          "line": 28,
-          "complexity": 2
-        },
-        {
-          "qualname": "test_complexity_try_star",
-          "line": 58,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_comprehension_complexity",
-          "line": 73,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_nested_function_has_own_score",
-          "line": 83,
-          "complexity": 2
-        },
-        {
-          "qualname": "test_lambda_counts_toward_enclosing_scope",
-          "line": 101,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_file_complexity_is_not_sum_of_functions",
-          "line": 112,
+          "name": "test_file_complexity_is_not_sum_of_functions",
+          "lineno": 116,
           "complexity": 3
+        },
+        {
+          "name": "test_complexity_loops_try_and_match",
+          "lineno": 30,
+          "complexity": 2
+        },
+        {
+          "name": "test_nested_function_has_own_score",
+          "lineno": 87,
+          "complexity": 2
+        },
+        {
+          "name": "_metrics",
+          "lineno": 8,
+          "complexity": 1
+        },
+        {
+          "name": "test_complexity_counts_branches_and_boolean_chains",
+          "lineno": 12,
+          "complexity": 1
+        },
+        {
+          "name": "test_complexity_try_star",
+          "lineno": 62,
+          "complexity": 1
+        },
+        {
+          "name": "test_comprehension_complexity",
+          "lineno": 77,
+          "complexity": 1
+        },
+        {
+          "name": "test_lambda_counts_toward_enclosing_scope",
+          "lineno": 105,
+          "complexity": 1
         }
       ],
       "external_imports": [
@@ -911,43 +916,43 @@
       "fan_out": 1,
       "functions": [
         {
-          "qualname": "_node",
-          "line": 9,
+          "name": "_node",
+          "lineno": 9,
           "complexity": 1
         },
         {
-          "qualname": "_graph",
-          "line": 23,
+          "name": "_graph",
+          "lineno": 23,
           "complexity": 1
         },
         {
-          "qualname": "test_models_reject_extra_fields",
-          "line": 39,
+          "name": "test_models_reject_extra_fields",
+          "lineno": 39,
           "complexity": 1
         },
         {
-          "qualname": "test_models_reject_bad_counts",
-          "line": 55,
+          "name": "test_models_reject_bad_counts",
+          "lineno": 55,
           "complexity": 1
         },
         {
-          "qualname": "test_graph_rejects_dangling_edges",
-          "line": 64,
+          "name": "test_graph_rejects_dangling_edges",
+          "lineno": 64,
           "complexity": 1
         },
         {
-          "qualname": "test_graph_rejects_duplicate_node_ids",
-          "line": 71,
+          "name": "test_graph_rejects_duplicate_node_ids",
+          "lineno": 71,
           "complexity": 1
         },
         {
-          "qualname": "test_graph_rejects_summary_mismatch",
-          "line": 77,
+          "name": "test_graph_rejects_summary_mismatch",
+          "lineno": 77,
           "complexity": 1
         },
         {
-          "qualname": "test_diagnostic_kind_validation",
-          "line": 90,
+          "name": "test_diagnostic_kind_validation",
+          "lineno": 90,
           "complexity": 1
         }
       ],
@@ -979,33 +984,33 @@
       "fan_out": 2,
       "functions": [
         {
-          "qualname": "_parse_single",
-          "line": 9,
+          "name": "_parse_single",
+          "lineno": 9,
           "complexity": 3
         },
         {
-          "qualname": "test_parsing_syntax_error",
-          "line": 15,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_parsing_bad_encoding",
-          "line": 23,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_parsing_permission_error",
-          "line": 34,
-          "complexity": 1
-        },
-        {
-          "qualname": "test_parsing_permission_error.fake_open",
-          "line": 40,
+          "name": "test_parsing_permission_error.fake_open",
+          "lineno": 40,
           "complexity": 2
         },
         {
-          "qualname": "test_parsing_counts_loc_and_collects_imports",
-          "line": 51,
+          "name": "test_parsing_syntax_error",
+          "lineno": 15,
+          "complexity": 1
+        },
+        {
+          "name": "test_parsing_bad_encoding",
+          "lineno": 23,
+          "complexity": 1
+        },
+        {
+          "name": "test_parsing_permission_error",
+          "lineno": 34,
+          "complexity": 1
+        },
+        {
+          "name": "test_parsing_counts_loc_and_collects_imports",
+          "lineno": 51,
           "complexity": 1
         }
       ],
@@ -1037,44 +1042,44 @@
       "fan_out": 3,
       "functions": [
         {
-          "qualname": "_parse_all",
-          "line": 8,
-          "complexity": 3
-        },
-        {
-          "qualname": "test_resolver_import_and_from_rules",
-          "line": 15,
-          "complexity": 3
-        },
-        {
-          "qualname": "test_resolver_from_import_attribute_vs_module",
-          "line": 30,
-          "complexity": 4
-        },
-        {
-          "qualname": "test_resolver_relative_from_init",
-          "line": 53,
-          "complexity": 3
-        },
-        {
-          "qualname": "test_resolver_too_many_dots_unresolved",
-          "line": 67,
-          "complexity": 3
-        },
-        {
-          "qualname": "test_resolver_src_layout",
-          "line": 82,
-          "complexity": 3
-        },
-        {
-          "qualname": "test_resolver_broken_internal_target_unresolved",
-          "line": 99,
+          "name": "test_resolver_broken_internal_target_unresolved",
+          "lineno": 99,
           "complexity": 5
         },
         {
-          "qualname": "test_resolver_external_stdlib_and_third_party",
-          "line": 115,
+          "name": "test_resolver_from_import_attribute_vs_module",
+          "lineno": 30,
           "complexity": 4
+        },
+        {
+          "name": "test_resolver_external_stdlib_and_third_party",
+          "lineno": 115,
+          "complexity": 4
+        },
+        {
+          "name": "_parse_all",
+          "lineno": 8,
+          "complexity": 3
+        },
+        {
+          "name": "test_resolver_import_and_from_rules",
+          "lineno": 15,
+          "complexity": 3
+        },
+        {
+          "name": "test_resolver_relative_from_init",
+          "lineno": 53,
+          "complexity": 3
+        },
+        {
+          "name": "test_resolver_too_many_dots_unresolved",
+          "lineno": 67,
+          "complexity": 3
+        },
+        {
+          "name": "test_resolver_src_layout",
+          "lineno": 82,
+          "complexity": 3
         }
       ],
       "external_imports": [

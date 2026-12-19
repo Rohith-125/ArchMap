@@ -265,7 +265,7 @@ def compute_graph_data(parsed_modules: list[ParsedModule], module_index: set[str
                 cyclomatic_complexity=p.cyclomatic_complexity,
                 fan_in=len(fan_in.get(mod, set())),
                 fan_out=len(fan_out.get(mod, set())),
-                functions=sorted(p.functions, key=lambda f: (f.line, f.qualname)),
+                functions=sorted(p.functions, key=lambda f: (-f.complexity, f.lineno, f.name)),
                 external_imports=ext_sorted,
             )
         )

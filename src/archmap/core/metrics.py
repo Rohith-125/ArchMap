@@ -59,7 +59,7 @@ class _ComplexityVisitor(ast.NodeVisitor):
             self.visit(stmt)
         finished = self.scope_stack.pop()
         self.functions.append(
-            FunctionMetric(qualname=finished["name"], line=finished["line"], complexity=finished["complexity"])
+            FunctionMetric(name=finished["name"], lineno=finished["line"], complexity=finished["complexity"])
         )
 
     def _visit_arguments_in_outer_scope(self, args: ast.arguments) -> None:
@@ -247,8 +247,8 @@ class _ComplexityVisitor(ast.NodeVisitor):
 def compute_metrics(tree: ast.AST) -> ModuleMetrics:
     visitor = _ComplexityVisitor()
     visitor.visit(tree)
-    # Sort functions for determinism (by line, then qualname)
-    visitor.functions.sort(key=lambda f: (f.line, f.qualname))
+    # Sort hottest-first for UI; break ties deterministically.
+    visitor.functions.sort(key=lambda f: (-f.complexity, f.lineno, f.name))
     return ModuleMetrics(
         function_count=visitor.function_count,
         file_complexity=visitor.file_complexity,

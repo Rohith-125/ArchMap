@@ -43,8 +43,8 @@ def test_cli_analyze_writes_graph_and_exit_0_on_cycle(cycle3_project, tmp_path: 
     assert a.fan_in == 1
     assert a.fan_out == 1
     assert len(a.functions) == 1
-    assert a.functions[0].qualname == "run"
-    assert a.functions[0].line == 3
+    assert a.functions[0].name == "run"
+    assert a.functions[0].lineno == 3
     assert a.functions[0].complexity == 3
 
 
